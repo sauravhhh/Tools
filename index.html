@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tools — sauravhhh</title>
+<meta name="description" content="Every tool built by Saurabh Saha — calculators, converters, editors, finders and more.">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #111; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; line-height: 1.55; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 34px; margin: 0 0 4px; letter-spacing: -0.02em; }
+  .sub { color: #666; margin: 0 0 24px; font-size: 16px; }
+  .sub b { color: #111; }
+  #search { width: 100%; padding: 13px 16px; font-size: 16px; border: 1px solid #ddd; border-radius: 12px; outline: none; margin-bottom: 8px; font-family: inherit; }
+  #search:focus { border-color: #111; }
+  .count { color: #888; font-size: 13px; margin: 0 0 28px; }
+  h2 { font-size: 20px; margin: 32px 0 4px; padding-top: 24px; border-top: 1px solid #eee; }
+  h2:first-of-type { border-top: 0; padding-top: 0; }
+  h2 span { color: #999; font-weight: 400; font-size: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 10px 0; border-bottom: 1px solid #f2f2f2; }
+  li a { color: #111; font-weight: 600; text-decoration: none; font-size: 16px; }
+  li a:hover { text-decoration: underline; }
+  li p { margin: 2px 0 0; color: #666; font-size: 14px; }
+  .empty { color: #888; padding: 24px 0; display: none; }
+  footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #eee; color: #999; font-size: 13px; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #0f0f0f; color: #f0f0f0; }
+    .sub, li p { color: #aaa; }
+    .sub b, li a { color: #fff; }
+    #search { background: #1a1a1a; border-color: #333; color: #fff; }
+    #search:focus { border-color: #fff; }
+    h2 { border-top-color: #222; }
+    li { border-bottom-color: #1e1e1e; }
+    footer { border-top-color: #222; color: #777; }
+    .count, h2 span { color: #777; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Tools</h1>
+  <p class="sub">Every tool I've built — <b id="total"></b> and counting. Calculators, converters, editors, finders and more.</p>
+  <input id="search" type="search" placeholder="Search tools…" autocomplete="off">
+  <p class="count" id="count"></p>
+  <div id="list"></div>
+  <p class="empty" id="empty">No tools match that search.</p>
+  <footer>Made by sauravhhh · Games and personal pages are not listed here.</footer>
+</div>
+<script>
+const TOOLS = [
+  // Money & Finance
+  {n:"PaySlip", d:"Salary calculator for government and bank jobs — 55 posts, PWA + PDF payslip.", u:"https://sauravhhh.github.io/PayCalc/", c:"Money & Finance"},
+  {n:"TaxBreak", d:"All 64 Indian income-tax breaks for FY 2025-26, with agent-readable files.", u:"https://taxbreak.vercel.app", c:"Money & Finance"},
+  {n:"SimpleGST2", d:"GST calculator — 0%, 5%, 18% and 40% slabs, four light themes.", u:"https://sauravhhh.github.io/SimpleGST2/", c:"Money & Finance"},
+  {n:"SimpleGST", d:"Fast, mobile-friendly GST calculator.", u:"https://sauravhhh.github.io/SimpleGST/", c:"Money & Finance"},
+  {n:"Taxly", d:"Income tax calculator.", u:"https://sauravhhh.github.io/Taxly/", c:"Money & Finance"},
+  {n:"EasyVAT", d:"VAT calculator.", u:"https://sauravhhh.github.io/EasyVAT/", c:"Money & Finance"},
+  {n:"QuickEMI", d:"Loan EMI planner — monthly EMI, total interest and schedule.", u:"https://sauravhhh.github.io/QuickEMI/", c:"Money & Finance"},
+  {n:"PaySplit", d:"EMI planner that handles purchases with a down payment.", u:"https://sauravhhh.github.io/PaySplit/", c:"Money & Finance"},
+  {n:"CreditMate", d:"Analyzes credit card utilization and credit health.", u:"https://sauravhhh.github.io/CreditMate/", c:"Money & Finance"},
+  {n:"AlimonyCalculator", d:"Estimates alimony from age, income and profession.", u:"https://sauravhhh.github.io/AlimonyCalculator/", c:"Money & Finance"},
+  {n:"DowryCalculator", d:"Estimates dowry from the groom's age, family income and education.", u:"https://sauravhhh.github.io/DowryCalculator/", c:"Money & Finance"},
+  {n:"ZakatCalculator", d:"Zakat calculator with live gold and silver rates.", u:"https://sauravhhh.github.io/ZakatCalculator/", c:"Money & Finance"},
+  {n:"DisCount", d:"Discount calculator — final price from a percentage off.", u:"https://sauravhhh.github.io/DisCount/", c:"Money & Finance"},
+  {n:"Tippy", d:"Tip calculator — splits the bill and tip per person.", u:"https://sauravhhh.github.io/Tippy/", c:"Money & Finance"},
+  {n:"RateRadar", d:"Currency converter with real-time exchange rates.", u:"https://sauravhhh.github.io/RateRadar", c:"Money & Finance"},
+  {n:"CorpSalary", d:"Corporate salary calculator.", u:"https://sauravhhh.github.io/CorpSalary/", c:"Money & Finance"},
+  {n:"BillBuddy", d:"Generates a bill in under a minute.", u:"https://sauravhhh.github.io/BillBuddy/", c:"Money & Finance"},
+  {n:"QuickBill", d:"Bill generator — create a bill in under a minute.", u:"https://sauravhhh.github.io/QuickBill/", c:"Money & Finance"},
+  {n:"RideMeter", d:"Trip fuel cost from distance, mileage and fuel price.", u:"https://sauravhhh.github.io/RideMeter/", c:"Money & Finance"},
+  // Health & Fitness
+  {n:"FitScore", d:"Health calculator — BMI, BMR, TDEE, goal calories and fitness score.", u:"https://sauravhhh.github.io/FitScore", c:"Health & Fitness"},
+  {n:"Diet", d:"Indian diet tool — BMI, protein and carb plans, 8 veg and non-veg plans.", u:"https://sauravhhh.github.io/Diet/", c:"Health & Fitness"},
+  {n:"Protein", d:"Daily protein calculator from body weight and budget.", u:"https://sauravhhh.github.io/Protein/", c:"Health & Fitness"},
+  {n:"PeriodTracker", d:"Privacy-first period cycle tracker with predictions.", u:"https://sauravhhh.github.io/PeriodTracker/", c:"Health & Fitness"},
+  {n:"BloodQ", d:"Blood groups, compatibility and what each component does.", u:"https://sauravhhh.github.io/BloodQ/", c:"Health & Fitness"},
+  {n:"HeartQ", d:"Animated cardiac monitor with a beating heart.", u:"https://sauravhhh.github.io/HeartQ/", c:"Health & Fitness"},
+  // PDF & Documents
+  {n:"Cardify", d:"Offline PDF to ID card converter — PDF pages into print-ready ID cards.", u:"https://sauravhhh.github.io/Cardify/", c:"PDF & Documents"},
+  {n:"ReportHub", d:"Copyright report hub for IP protection.", u:"https://sauravhhh.github.io/ReportHub/", c:"PDF & Documents"},
+  // Text, Language & Writing
+  {n:"Artho", d:"Assamese–English dictionary app with Telegram bot and premium.", u:"https://arthoo.vercel.app", c:"Text, Language & Writing"},
+  {n:"Defin", d:"English dictionary app — meanings, synonyms and examples.", u:"https://sauravhhh.github.io/Dictionary", c:"Text, Language & Writing"},
+  {n:"Braille", d:"Braille translator — text to Braille and back.", u:"https://sauravhhh.github.io/Braille/", c:"Text, Language & Writing"},
+  {n:"Morse", d:"Morse code translator with audio playback.", u:"https://sauravhhh.github.io/Morse/", c:"Text, Language & Writing"},
+  {n:"Codebox", d:"Text converter with 14 encodings — Base64, Morse, Braille, ROT13 and more.", u:"https://sauravhhh.github.io/Codebox", c:"Text, Language & Writing"},
+  {n:"TxtConverter", d:"Text case converter.", u:"https://sauravhhh.github.io/TxtConverter/", c:"Text, Language & Writing"},
+  {n:"TextScanner", d:"Text analysis — counts characters, words and sentences instantly.", u:"https://sauravhhh.github.io/TextScanner/", c:"Text, Language & Writing"},
+  {n:"Handwritten", d:"Converts typed text into handwriting.", u:"https://sauravhhh.github.io/Handwritten/", c:"Text, Language & Writing"},
+  {n:"Encode64", d:"Base64 encoder and decoder, with optional password.", u:"https://sauravhhh.github.io/Encode64/", c:"Text, Language & Writing"},
+  {n:"Nepali", d:"Nepali learning tool.", u:"https://sauravhhh.github.io/Nepali/", c:"Text, Language & Writing"},
+  {n:"Wikibox", d:"Wikipedia infobox fetcher — structured infobox data via API.", u:"https://sauravhhh.github.io/Wikibox", c:"Text, Language & Writing"},
+  {n:"Wikitable", d:"MediaWiki table generator.", u:"https://sauravhhh.github.io/Wikitable", c:"Text, Language & Writing"},
+  {n:"Aswikitable", d:"Wikitable generator tailored for Assamese Wikipedia.", u:"https://sauravhhh.github.io/aswikitable", c:"Text, Language & Writing"},
+  {n:"MsgCraft", d:"Formats text for WhatsApp.", u:"https://sauravhhh.github.io/MsgCraft/", c:"Text, Language & Writing"},
+  {n:"Speakr", d:"Speech-to-text — click the mic and capture speech as text.", u:"https://sauravhhh.github.io/Speakr/", c:"Text, Language & Writing"},
+  {n:"TypeSpeed", d:"Typing speed test — measures WPM and accuracy.", u:"https://sauravhhh.github.io/TypeSpeed/", c:"Text, Language & Writing"},
+  {n:"TinderBio", d:"Bio suggestion tool — punchy, swipe-stopping profiles.", u:"https://sauravhhh.github.io/TinderBio/", c:"Text, Language & Writing"},
+  {n:"FontMaker", d:"Draw letters freehand and export a real installable .TTF font.", u:"https://sauravhhh.github.io/FontMaker/", c:"Text, Language & Writing"},
+  // Image & Photo
+  {n:"Tone", d:"iPhone texture filters in the browser — pick a filter, edit, download.", u:"https://sauravhhh.github.io/Tone/", c:"Image & Photo"},
+  {n:"Pixora", d:"Photo editor.", u:"https://sauravhhh.github.io/Pixora", c:"Image & Photo"},
+  {n:"ImageCompress", d:"Compresses images in the browser.", u:"https://reduceimg.vercel.app", c:"Image & Photo"},
+  {n:"ImgConvert", d:"Image converter — switch between JPG, PNG and WEBP in seconds.", u:"https://sauravhhh.github.io/ImgConvert", c:"Image & Photo"},
+  {n:"IdSnap", d:"Offline ID and passport photo maker — frame a selfie into print-ready photos.", u:"https://sauravhhh.github.io/IdSnap/", c:"Image & Photo"},
+  {n:"Sigil", d:"Animated signature studio.", u:"https://sauravhhh.github.io/Sigil/", c:"Image & Photo"},
+  {n:"Ink", d:"Minimalist drawing tool — pen, marker, eraser, PNG export.", u:"https://sauravhhh.github.io/Ink/", c:"Image & Photo"},
+  {n:"Picxar", d:"Photo filter converter.", u:"https://sauravhhh.github.io/Picxar/", c:"Image & Photo"},
+  {n:"PicPreview", d:"Upload up to 9 photos and preview how they will look.", u:"https://sauravhhh.github.io/PicPreview/", c:"Image & Photo"},
+  {n:"PixelCrypt", d:"Steganography tool — hides messages inside images.", u:"https://sauravhhh.github.io/PixelCrypt/", c:"Image & Photo"},
+  {n:"Coverify", d:"Spotify cover art generator.", u:"https://sauravhhh.github.io/Coverify/", c:"Image & Photo"},
+  {n:"ShapeSizer", d:"Privacy-first size finder from bust and band measurements.", u:"https://sauravhhh.github.io/ShapeSizer/", c:"Image & Photo"},
+  // QR, Codes & Security
+  {n:"UpiScan", d:"UPI QR scanner — scan with camera or image, pay in one tap.", u:"https://sauravhhh.github.io/UpiScan/", c:"QR, Codes & Security"},
+  {n:"FlashQR", d:"Creates QR codes for URLs, contacts, UPI payments and WiFi.", u:"https://sauravhhh.github.io/FlashQR/", c:"QR, Codes & Security"},
+  {n:"ScanQR", d:"Fast, privacy-friendly QR scanner — camera or uploaded images.", u:"https://sauravhhh.github.io/ScanQR/", c:"QR, Codes & Security"},
+  {n:"Barcode", d:"Barcode generator.", u:"https://sauravhhh.github.io/Barcode/", c:"QR, Codes & Security"},
+  {n:"PassGen", d:"Simple password generator.", u:"https://sauravhhh.github.io/PassGen/", c:"QR, Codes & Security"},
+  {n:"SafePass", d:"Secure password generator.", u:"https://sauravhhh.github.io/SafePass", c:"QR, Codes & Security"},
+  {n:"Authr", d:"Private 2FA authenticator — add accounts, get 6-digit codes.", u:"https://sauravhhh.github.io/Authr/", c:"QR, Codes & Security"},
+  {n:"TempMail", d:"Disposable temporary email inbox.", u:"https://sauravhhh.github.io/TempMail/", c:"QR, Codes & Security"},
+  {n:"SIMGuard", d:"SIM block tool for Vi, Jio, Airtel and BSNL.", u:"https://sauravhhh.github.io/SIMGuard/", c:"QR, Codes & Security"},
+  {n:"UrlShort", d:"Professional URL shortener.", u:"https://sauravhhh.github.io/UrlShort/", c:"QR, Codes & Security"},
+  {n:"GhostCipher", d:"Cryptanalysis engine for breaking encryption protocols.", u:"https://sauravhhh.github.io/GhostCipher/", c:"QR, Codes & Security"},
+  // Finders & Lookup
+  {n:"FindIFSC", d:"Find bank branch details by IFSC code.", u:"https://sauravhhh.github.io/IFSC/", c:"Finders & Lookup"},
+  {n:"FindSTD", d:"Indian STD code finder.", u:"https://sauravhhh.github.io/FindSTD/", c:"Finders & Lookup"},
+  {n:"Zippy", d:"Indian pin code search.", u:"https://sauravhhh.github.io/Zippy/", c:"Finders & Lookup"},
+  {n:"IPRadar", d:"IP address analyzer — location, ISP and network details.", u:"https://sauravhhh.github.io/IPRadar/", c:"Finders & Lookup"},
+  {n:"SimpleScan", d:"IP scanner — geolocation, ISP and timezone for any IP.", u:"https://sauravhhh.github.io/SimpleScan/", c:"Finders & Lookup"},
+  {n:"DeviceInfo", d:"Shows your device, browser and network details.", u:"https://sauravhhh.github.io/DeviceInfo/", c:"Finders & Lookup"},
+  {n:"Checkup", d:"Phone hardware diagnostics — screen, speaker, mic, camera and sensors.", u:"https://sauravhhh.github.io/Checkup/", c:"Finders & Lookup"},
+  {n:"Whois", d:"WHOIS and DNS lookup tool.", u:"https://sauravhhh.github.io/Whois/", c:"Finders & Lookup"},
+  {n:"GitScan", d:"GitHub profile scanner.", u:"https://sauravhhh.github.io/GitScan", c:"Finders & Lookup"},
+  {n:"RepoCather", d:"GitHub repository downloader.", u:"https://sauravhhh.github.io/RepoCather", c:"Finders & Lookup"},
+  {n:"CountryQ", d:"Search any country and see its key facts.", u:"https://sauravhhh.github.io/CountryQ", c:"Finders & Lookup"},
+  {n:"FindAssam", d:"Guide to historical monuments and temples of Assam.", u:"https://sauravhhh.github.io/FindAssam/", c:"Finders & Lookup"},
+  {n:"SOS", d:"Guwahati emergency numbers directory.", u:"https://sauravhhh.github.io/SOS/", c:"Finders & Lookup"},
+  {n:"GetSOS", d:"India emergency SOS tool.", u:"https://sauravhhh.github.io/GetSOS/", c:"Finders & Lookup"},
+  {n:"EarthQ", d:"Worldwide earthquakes from the last 24 hours.", u:"https://earthqck.vercel.app", c:"Finders & Lookup"},
+  // Calculators & Converters
+  {n:"UnitBee", d:"Unit converter — length, weight, temperature, volume and more.", u:"https://sauravhhh.github.io/UnitBee/", c:"Calculators & Converters"},
+  {n:"Calculator", d:"Simple calculator web app.", u:"https://sauravhhh.github.io/Calculator/", c:"Calculators & Converters"},
+  {n:"RetroCalc", d:"Retro grey desktop calculator — memory, GT, square root and percent.", u:"https://sauravhhh.github.io/RetroCalc/", c:"Calculators & Converters"},
+  {n:"SimplCalculator", d:"All-in-one calculator app.", u:"https://sauravhhh.github.io/SimplCalculator", c:"Calculators & Converters"},
+  {n:"DaysFinder", d:"Finds the number of days between two dates.", u:"https://sauravhhh.github.io/DaysFinder/", c:"Calculators & Converters"},
+  {n:"TimeCalculator", d:"Time calculator.", u:"https://sauravhhh.github.io/TimeCalculator/", c:"Calculators & Converters"},
+  {n:"TimeSync", d:"World clock — live time in Paris, Beijing, Tokyo and more.", u:"https://sauravhhh.github.io/TimeSync", c:"Calculators & Converters"},
+  {n:"TimeZone", d:"SAARC time zone converter.", u:"https://sauravhhh.github.io/TimeZone/", c:"Calculators & Converters"},
+  {n:"5ocials", d:"Converts numbers with suffixes (1.5K, 2M) into Indian number format.", u:"https://sauravhhh.github.io/5ocials/", c:"Calculators & Converters"},
+  {n:"Add2Calendar", d:"Generates Google Calendar links for events.", u:"https://sauravhhh.github.io/Add2Calendar/", c:"Calculators & Converters"},
+  {n:"RingSize", d:"Minimalist ring size finder.", u:"https://sauravhhh.github.io/RingSize/", c:"Calculators & Converters"},
+  {n:"ColourPicker", d:"Color picker tool.", u:"https://sauravhhh.github.io/ColourPicker/", c:"Calculators & Converters"},
+  {n:"Click2Call", d:"Click-to-call button generator from a phone number.", u:"https://sauravhhh.github.io/Click2Call/", c:"Calculators & Converters"},
+  {n:"WhatsLink", d:"WhatsApp link generator.", u:"https://sauravhhh.github.io/WhatsLink/", c:"Calculators & Converters"},
+  {n:"Maillink", d:"Generates clickable email links.", u:"https://sauravhhh.github.io/Maillink/", c:"Calculators & Converters"},
+  {n:"MailStamp", d:"Email signature generator.", u:"https://sauravhhh.github.io/MailStamp/", c:"Calculators & Converters"},
+  {n:"TrueMail", d:"Email tracker.", u:"https://sauravhhh.github.io/TrueMail/", c:"Calculators & Converters"},
+  {n:"Email", d:"Email username finder.", u:"https://sauravhhh.github.io/Email/", c:"Calculators & Converters"},
+  // Productivity & Notes
+  {n:"Todo", d:"To-do list maker.", u:"https://sauravhhh.github.io/Todo/", c:"Productivity & Notes"},
+  {n:"Notely", d:"iPhone Notes as a web app — folders, checklists, search, offline.", u:"https://sauravhhh.github.io/Notely/", c:"Productivity & Notes"},
+  {n:"NotesPad", d:"Simple notepad.", u:"https://sauravhhh.github.io/NotesPad/", c:"Productivity & Notes"},
+  {n:"Pratilipi", d:"Minimal notes app.", u:"https://sauravhhh.github.io/Pratilipi/", c:"Productivity & Notes"},
+  {n:"Memos", d:"iPhone-style voice recorder — waveforms, playback, offline.", u:"https://sauravhhh.github.io/Memos/", c:"Productivity & Notes"},
+  {n:"NotebookLMPrompts", d:"NotebookLM prompt library.", u:"https://sauravhhh.github.io/NotebookLMPrompts/", c:"Productivity & Notes"},
+  // Communication & Social
+  {n:"LinkUp", d:"Peer-to-peer two-person chat — no backend, no account.", u:"https://sauravhhh.github.io/LinkUp/", c:"Communication & Social"},
+  {n:"ChatCharger", d:"Conversation openers and ice breakers for DMs.", u:"https://sauravhhh.github.io/ChatCharger/", c:"Communication & Social"},
+  {n:"ChatChargerPlus", d:"Curated collection of conversation starters.", u:"https://sauravhhh.github.io/ChatChargerPlus/", c:"Communication & Social"},
+  {n:"TweetComposer", d:"Compose tweets and threads with live preview.", u:"https://sauravhhh.github.io/TweetComposer/", c:"Communication & Social"},
+  {n:"TinderTools", d:"Tinder tools and related sites, all in one place.", u:"https://sauravhhh.github.io/TinderTools/", c:"Communication & Social"},
+  {n:"SoulSync", d:"Discover your lifestyle analysis.", u:"https://sauravhhh.github.io/SoulSync/", c:"Communication & Social"},
+  {n:"Mindzy", d:"MBTI finder — short quizzes into clear personality types.", u:"https://sauravhhh.github.io/Mindzy/", c:"Communication & Social"},
+  {n:"PersonaGenerator", d:"Generates realistic random personas — name, email, phone and more.", u:"https://sauravhhh.github.io/PersonaGenerator/", c:"Communication & Social"},
+  // Lifestyle & Everyday
+  {n:"OutfitGenie", d:"Outfit picker by occasion, weather and style — 65 outfits.", u:"https://sauravhhh.github.io/OutfitGenie/", c:"Lifestyle & Everyday"},
+  {n:"SkinDiary", d:"Personalised skincare routine builder.", u:"https://sauravhhh.github.io/SkinDiary/", c:"Lifestyle & Everyday"},
+  {n:"ShadeMatch", d:"Beauty colour companion.", u:"https://sauravhhh.github.io/ShadeMatch/", c:"Lifestyle & Everyday"},
+  {n:"Weathr", d:"Minimal weather app.", u:"https://sauravhhh.github.io/Weathr/", c:"Lifestyle & Everyday"},
+  {n:"BusMap", d:"Interactive Guwahati city bus route map.", u:"https://sauravhhh.github.io/BusMap/", c:"Lifestyle & Everyday"},
+  {n:"UnseenAxom", d:"Tap the Assam districts you have visited and download your travel map.", u:"https://sauravhhh.github.io/UnseenAxom/", c:"Lifestyle & Everyday"},
+  {n:"Jutika", d:"Recipe collection.", u:"https://jutika.vercel.app", c:"Lifestyle & Everyday"},
+  {n:"RannaBanna", d:"Bengali recipe collection.", u:"https://rannabanna.vercel.app", c:"Lifestyle & Everyday"},
+  {n:"Pujo", d:"Durga Puja countdown.", u:"https://sauravhhh.github.io/Pujo/", c:"Lifestyle & Everyday"},
+  {n:"Clock", d:"iPhone Clock on the web — World Clock, Alarms, Stopwatch and Timers.", u:"https://sauravhhh.github.io/Clock/", c:"Lifestyle & Everyday"},
+  {n:"SpinWheel", d:"Can't decide? Add options, spin the wheel, let fate choose.", u:"https://sauravhhh.github.io/SpinWheel/", c:"Lifestyle & Everyday"},
+  {n:"LoveCalculator", d:"Estimates love percentage from names and zodiac signs.", u:"https://sauravhhh.github.io/LoveCalculator/", c:"Lifestyle & Everyday"},
+  {n:"LoveMatch", d:"Find your compatibility score.", u:"https://sauravhhh.github.io/LoveMatch/", c:"Lifestyle & Everyday"},
+  // Knowledge & Reference
+  {n:"Assampedia", d:"The free Assam encyclopedia — 1,009 articles and counting.", u:"https://assampedia.com/", c:"Knowledge & Reference"},
+  {n:"ShaktiPeethas", d:"Interactive map of all 52 Shakti Peethas with detail pages.", u:"https://sauravhhh.github.io/ShaktiPeethas/", c:"Knowledge & Reference"},
+  {n:"NortheastHistoricalAtlas", d:"Interactive historical atlas of North-East India.", u:"https://sauravhhh.github.io/NortheastHistoricalAtlas/", c:"Knowledge & Reference"},
+  {n:"Nyaya", d:"Bharatiya Nyaya Sanhita section search.", u:"https://sauravhhh.github.io/Nyaya/", c:"Knowledge & Reference"},
+  {n:"GitaWisdom", d:"All 701 Bhagavad Gita verses with a reader site and Telegram bot.", u:"https://gitawisdom.vercel.app", c:"Knowledge & Reference"},
+  {n:"Ramayana", d:"Interactive map of Lord Rama's life journey.", u:"https://sauravhhh.github.io/Ramayana/", c:"Knowledge & Reference"},
+  {n:"BengalRedraw", d:"Proposed redrawn West Bengal constituency list.", u:"https://sauravhhh.github.io/BengalRedraw/", c:"Knowledge & Reference"},
+  {n:"UNVoteMap", d:"World map of the UN Third Committee vote.", u:"https://sauravhhh.github.io/UNVoteMap/", c:"Knowledge & Reference"},
+  {n:"FreeHost", d:"Directory of 23 free hosting services.", u:"https://sauravhhh.github.io/FreeHost/", c:"Knowledge & Reference"},
+  {n:"Anek", d:"Parent-company brand for all products — 'Many possibilities. One direction.'", u:"https://sauravhhh.github.io/Anek/", c:"Knowledge & Reference"},
+  // Apps & Utilities
+  {n:"OSInit", d:"New-device setup assistant.", u:"https://sauravhhh.github.io/OSInit/", c:"Apps & Utilities"},
+  {n:"Sonify", d:"Turn any image into sound.", u:"https://sauravhhh.github.io/Sonify/", c:"Apps & Utilities"},
+  {n:"DriveGuard", d:"Bus driver safety monitor.", u:"https://sauravhhh.github.io/DriveGuard/", c:"Apps & Utilities"},
+  {n:"StudyMonitor", d:"Study monitor with sleep and face detection.", u:"https://sauravhhh.github.io/StudyMonitor/", c:"Apps & Utilities"},
+  {n:"EVM", d:"Mock Electronic Voting Machine for practice and voter awareness.", u:"https://sauravhhh.github.io/EVM/", c:"Apps & Utilities"},
+  {n:"Beam", d:"Offline phone-to-phone file sharing over WiFi or hotspot.", u:"https://sauravhhh.github.io/Beam/", c:"Apps & Utilities"},
+  {n:"Apkhub", d:"APK download hub for Android apps.", u:"https://sauravhhh.github.io/Apkhub/", c:"Apps & Utilities"},
+  {n:"Bazaar", d:"Play Store-like directory of every app built by Saurabh Saha.", u:"https://sauravhhh.github.io/Bazaar/", c:"Apps & Utilities"},
+  {n:"Repos", d:"Index page of all repositories.", u:"https://sauravhhh.github.io/Repos/", c:"Apps & Utilities"},
+  {n:"Store", d:"Merch store — T-shirts and mugs.", u:"https://store.sauravhhh.com/", c:"Apps & Utilities"},
+  {n:"Gallery", d:"Personal photo gallery.", u:"https://sauravhhh.github.io/Gallery/", c:"Apps & Utilities"},
+  {n:"NewsBite", d:"Newspaper-style news reader.", u:"https://sauravhhh.github.io/NewsBite", c:"Apps & Utilities"},
+  {n:"Airlume", d:"Check the air quality anywhere — current AQI and pollutants.", u:"https://airlume-nu.vercel.app", c:"Apps & Utilities"},
+  {n:"ForensiQ", d:"Forensic simulator — fingerprint, DNA and iris analysis.", u:"https://sauravhhh.github.io/ForensiQ/", c:"Apps & Utilities"},
+  {n:"MusicTool", d:"Pocket music studio — piano and drums in the browser.", u:"https://sauravhhh.github.io/MusicTool/", c:"Apps & Utilities"},
+  {n:"Visualizer", d:"Audio visualizer — turns music into motion.", u:"https://sauravhhh.github.io/Visualizer/", c:"Apps & Utilities"},
+  {n:"Grovoo", d:"iOS-style music player.", u:"https://sauravhhh.github.io/Grovoo/", c:"Apps & Utilities"},
+  {n:"Mayabini", d:"Golden-hour music player for long evenings.", u:"https://sauravhhh.github.io/Mayabini/", c:"Apps & Utilities"},
+  {n:"Saregama", d:"Indipop music player.", u:"https://sauravhhh.github.io/Saregama/", c:"Apps & Utilities"},
+  {n:"JugantorClone", d:"Bengali news article page in Jugantor's theme (demo article).", u:"https://sauravhhh.github.io/JugantorClone/", c:"Apps & Utilities"},
+];
+const CATS = ["Money & Finance","Health & Fitness","PDF & Documents","Text, Language & Writing","Image & Photo","QR, Codes & Security","Finders & Lookup","Calculators & Converters","Productivity & Notes","Communication & Social","Lifestyle & Everyday","Knowledge & Reference","Apps & Utilities"];
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+const totalEl = document.getElementById('total');
+totalEl.textContent = TOOLS.length + ' tools';
+function render(q) {
+  q = (q || '').trim().toLowerCase();
+  let shown = 0, html = '';
+  CATS.forEach(function(cat) {
+    const items = TOOLS.filter(function(t) {
+      return t.c === cat && (!q || (t.n + ' ' + t.d).toLowerCase().includes(q));
+    });
+    if (!items.length) return;
+    shown += items.length;
+    html += '<h2>' + cat + ' <span>' + items.length + '</span></h2><ul>';
+    items.forEach(function(t) {
+      html += '<li><a href="' + t.u + '" target="_blank" rel="noopener">' + t.n + '</a><p>' + t.d + '</p></li>';
+    });
+    html += '</ul>';
+  });
+  listEl.innerHTML = html;
+  emptyEl.style.display = shown ? 'none' : 'block';
+  countEl.textContent = q ? ('Showing ' + shown + ' of ' + TOOLS.length + ' tools') : (TOOLS.length + ' tools in ' + CATS.length + ' categories');
+}
+document.getElementById('search').addEventListener('input', function(e) { render(e.target.value); });
+render('');
+</script>
+</body>
+</html>
